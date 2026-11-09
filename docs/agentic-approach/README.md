@@ -107,6 +107,10 @@ data, and baseline issues should be recorded explicitly. Local implementation is
 release, or business acceptance. Commit, push, deploy, and external actions need separate
 authorization.
 
+When the core bundle is installed, `/meta-deliver` refreshes `.meta/OPEN.md` after completing
+work. It also previews archiving the completed plan or epic. Review the move and link updates
+before approving archive application; other records are not archived as a side effect.
+
 ## Pause and resume
 
 Ask Copilot to record completed work, decisions, checks, remaining steps, and blockers in the

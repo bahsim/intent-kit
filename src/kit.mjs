@@ -13,7 +13,7 @@ export const bundles = {
   core: {
     skills: ['meta-init', 'meta-project-context', 'meta-plan', 'meta-epic', 'meta-deliver', 'meta-testing'],
     instructions: ['how-to-log-a-backlog-item.md'],
-    resources: [],
+    resources: ['meta-maintenance'],
   },
   e2e: {
     skills: ['meta-e2e'],

@@ -8,7 +8,7 @@
 | `src/` | File copier, bundle definitions, and path helpers |
 | `skills/` | Copilot skills |
 | `instructions/` | Workflow guides |
-| `resources/` | Word extractor |
+| `resources/` | Portable Word extraction and metadata-maintenance tools |
 | `test/` | Installer tests |
 
 ## Making changes

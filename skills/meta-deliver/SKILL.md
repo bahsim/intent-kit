@@ -37,7 +37,7 @@ These are procedure rules, not deterministic enforcement.
 
    | Input | Path |
    | --- | --- |
-   | Names an existing plan or epic, or "next ready plan" (find it with `pnpm open:meta`) | Skip drafting; go to Phase B |
+   | Names an existing plan or epic, or "next ready plan" (use the open-work report) | Skip drafting; go to Phase B |
    | One cohesive goal | Draft a plan with the [plan skill](../meta-plan/SKILL.md) |
    | Several independently shippable goals | Draft an epic and a plan per goal with the [epic skill](../meta-epic/SKILL.md) |
 
@@ -70,9 +70,10 @@ For a plan, run once; for an epic, repeat for each ready plan in dependency orde
    manager or test suite), including calculation, debug, and equivalent processing paths when
    behavior changes. Map every acceptance criterion to recorded evidence in the plan's
    **Verification** section: exact commands, outputs, and gaps. When user-visible behavior changed,
-   run the affected `pnpm e2e --grep` cases by default; do not run the full `pnpm e2e` unless
-   explicitly requested or the change or focused results indicate clear cross-cutting risk. Ask
-   before an otherwise costly full run. A failing related E2E case blocks completion. Add a testing record with the
+   run affected cases using the project's E2E command and filter option by default; do not run the
+   full suite unless explicitly requested or the change or focused results indicate clear
+   cross-cutting risk. Ask before an otherwise costly full run. A failing related E2E case blocks
+   completion. Add a testing record with the
    [testing skill](../meta-testing/SKILL.md) when the context's testing policy or a cross-layer
    validation calls for one.
 5. **Review.** Before marking done, have an independent review (a code-review subagent or a
@@ -84,6 +85,11 @@ For a plan, run once; for an epic, repeat for each ready plan in dependency orde
 7. **Complete.** Set `Status:` (for example `IMPLEMENTED`) and the epic goal row only when every
    criterion is verified. Distinguish local implementation from deployment, business acceptance,
    release, or commit.
+   Refresh `.meta/OPEN.md` with `node .meta/scripts/meta-maintenance/open-work-report.mjs --write`
+   when the resource is installed. For a completed plan or epic, preview its archive with
+   `node .meta/scripts/meta-maintenance/archive-meta-record.mjs --file <record-path>`.
+   Report the proposed move and rewritten links, and get explicit confirmation before adding
+   `--apply`. Never archive unrelated records as part of delivery.
 8. **Continue or stop.** With `stop-after-each-plan` (or a single plan), report and wait. With
    `continuous`, start the next ready plan only after this one is verified and recorded.
 

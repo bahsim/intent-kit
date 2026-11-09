@@ -10,12 +10,23 @@ Requires Node.js 18+ and Git. By default, installation targets the Git repositor
 even when you run the command from a child directory.
 
 The default `core` bundle installs project-discovery, planning, delivery, and testing skills under
-`.github/skills/` and a backlog guide under `.meta/instructions/`. The `word` bundle also copies its
-tool under `.meta/scripts/word-extraction/`.
+`.github/skills/`, a backlog guide under `.meta/instructions/`, and metadata-maintenance tools under
+`.meta/scripts/meta-maintenance/`. The `word` bundle also copies its tool under
+`.meta/scripts/word-extraction/`.
 
 Installation only copies kit files. It does **not** run the skills or create project context,
 plans, epics, or `.github/copilot-instructions.md`. Those are created only when you ask Copilot
 to use the relevant skill.
+
+The metadata tools are run directly with Node.js; Intent Kit does not change your `package.json`:
+
+```sh
+node .meta/scripts/meta-maintenance/open-work-report.mjs --write
+node .meta/scripts/meta-maintenance/archive-meta-record.mjs --file .meta/plans/plan-YYYY-MM-DD-1-example.md
+```
+
+The archive command previews by default. Add `--apply` only after reviewing the proposed move;
+it archives just the selected completed plan or epic and updates links to it.
 
 Add optional bundles as needed:
 
